@@ -187,7 +187,7 @@ export class PortfolioDataService {
         title: "MiSgro",
         subtitle: "Prototipo de tienda en línea para un negocio familiar",
         description: "Tienda en línea con catálogo, carrito, pedidos y un panel de administración con gráficos de ventas. El frontend en Next.js consume una API en .NET con base de datos en SQL Server. La demo tiene cuentas de prueba para entrar como cliente, supervisor o administrador.",
-        date: "oct 2024 - ago 2025",
+        date: "oct 2024 - dic 2025",
         technologies: [
           {
             icon: "devicon-nextjs-original-wordmark",
