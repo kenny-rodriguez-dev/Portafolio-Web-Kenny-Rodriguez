@@ -158,7 +158,7 @@ export class PortfolioDataService {
         icon: "monitor-smartphone",
         title: "Scriptor",
         subtitle: "Proyecto freelance",
-        description: "Sitio web para Scriptor, un servicio de redacción de currículums. Armé componentes reutilizables y un diseño que se adapta a móvil y escritorio.",
+        description: "Sitio web para Scriptor, un servicio de redacción de currículums. Armé componentes reutilizables y un diseño que se adapta a móvil y escritorio. La demo usa datos de ejemplo.",
         date: "abr 2025 - nov 2025",
         technologies: [
           {
