@@ -72,7 +72,7 @@ export class AppComponent implements OnInit {
     // Set Open Graph meta tags
     this.setMetaTag('og:title', this.data.title);
     this.setMetaTag('og:description', this.data.description);
-    this.setMetaTag('og:image', this.data.image);
+    this.setMetaTag('og:image', new URL(this.data.image, window.location.origin).href);
     this.setMetaTag('theme-color', '#1e64c8');
   }
 

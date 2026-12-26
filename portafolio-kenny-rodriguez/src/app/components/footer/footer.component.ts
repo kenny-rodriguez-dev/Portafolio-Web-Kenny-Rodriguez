@@ -10,5 +10,5 @@ import { IconButtonComponent } from '../icon-button/icon-button.component';
   styleUrls: ['./footer.component.scss']
 })
 export class FooterComponent {
-  // No se necesitan inputs por ahora
+  year = new Date().getFullYear(); // Año actual para el pie de página
 }

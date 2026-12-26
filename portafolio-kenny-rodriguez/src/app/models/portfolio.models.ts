@@ -42,7 +42,6 @@ export interface PortfolioData {
   media: Media;
   about: string;
   technologies: Technology[];
-  experience: Info[];
   projects: Info[];
   training: Info[];
 }

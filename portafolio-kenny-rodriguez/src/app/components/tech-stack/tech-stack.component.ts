@@ -20,14 +20,14 @@ export class TechStackComponent {
   }
 
   getBackendTech(): Technology[] {
-    const backendNames = ['Node.js', '.NET', 'C#', 'Django', 'Python', 'Microsoft SQL Server', 'PostgreSQL'];
+    const backendNames = ['.NET', 'C#', 'Django', 'Python', 'Microsoft SQL Server', 'PostgreSQL'];
     return this.technologies.filter(tech => 
       backendNames.includes(tech.name)
     );
   }
 
   getToolsTech(): Technology[] {
-    const toolsNames = ['Git', 'GitHub', 'Postman', 'Microsoft Azure'];
+    const toolsNames = ['Git', 'GitHub', 'Docker', 'Postman', 'Microsoft Azure'];
     return this.technologies.filter(tech => 
       toolsNames.includes(tech.name)
     );

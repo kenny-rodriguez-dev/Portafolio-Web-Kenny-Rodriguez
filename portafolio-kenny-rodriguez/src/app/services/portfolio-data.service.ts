@@ -19,11 +19,11 @@ export class PortfolioDataService {
 
   private data: PortfolioData = {
     title: "Kenny Alejandro Rodríguez Morocho | Portafolio",
-    description: "Soy Kenny, un apasiando de la informática.",
+    description: "Desarrollador full stack junior con .NET, React / Next.js, Angular y SQL Server. Mira mis proyectos, su código y sus demos.",
     image: "/assets/foto_kenny.jpg",
     avatar: "/assets/foto_kenny.jpg",
     name: "Kenny Alejandro Rodríguez Morocho",
-    skill: "Ingeniero de Software",
+    skill: "Desarrollador Full Stack Junior",
     location: "Milagro, Guayas, Ecuador",
     media: {
       email: "kennyrodriguezm2017@gmail.com",
@@ -31,12 +31,8 @@ export class PortfolioDataService {
       github: "https://github.com/kenny-rodriguez-dev",
       likedin: "https://linkedin.com/in/kennyrodriguezm"
     },
-    about: "Apasionado por transformar ideas en soluciones web robustas y centradas en el usuario. A lo largo de mi carrera, he liderado proyectos que van desde plataformas interactivas hasta complejas soluciones de comercio electrónico, siempre aplicando metodologías ágiles para garantizar la máxima calidad. Mi objetivo es crear código que no solo resuelva problemas, sino que también optimice procesos y genere un impacto positivo. Busco nuevos desafíos para seguir innovando y creciendo en el campo del desarrollo de software.",
+    about: "Soy Ingeniero de Software, graduado en 2024. Me dedico al desarrollo web full stack: hago el backend con .NET (C#) y SQL Server, y el frontend con React / Next.js o Angular. Mi proyecto más reciente es un sistema de gestión de caja con una API en .NET, dos frontends y Docker. Busco mi primer puesto como desarrollador junior, remoto o presencial en Guayaquil.",
     technologies: [
-      {
-        icon: "devicon-nodejs-plain",
-        name: "Node.js"
-      },
       {
         icon: "devicon-nextjs-original-wordmark",
         name: "Next.js"
@@ -110,51 +106,60 @@ export class PortfolioDataService {
         name: "GitHub"
       },
       {
+        icon: "devicon-docker-plain",
+        name: "Docker"
+      },
+      {
         icon: "devicon-azure-plain",
         name: "Microsoft Azure"
       }
     ],
-    experience: [
-      {
-        icon: "user-star",
-        title: "Proyecto Freelance",
-        subtitle: "Frontend Engineer & UI Developer ",
-        description: "Desarrollé una plataforma web personalizada enfocada en la identidad visual y la optimización de la experiencia de usuario.",
-        date: "abril 2025 - noviembre 2025"
-      },
-      {
-        icon: "building-2",
-        title: "La Casa del Retenedor y Zapatillas de Freno",
-        subtitle: "E-commerce Full Stack Developer",
-        description: "Codifiqué una plataforma de comercio electrónico integral para la administración eficiente de inventarios, ventas y facturación en tiempo real.",
-        date: "octubre 2024 - agosto 2025"
-      },
-      {
-        icon: "university",
-        title: "Universidad Estatal de Milagro",
-        subtitle: "Full Stack & IoT Developer",
-        description: "Implementé un sistema de gestión académica con integración de códigos QR para automatizar el control de visitas y agendas.",
-        date: "septiembre 2023 - febrero 2024"
-      },
-      {
-        icon: "hospital",
-        title: "Centro Médico Vitalcen",
-        subtitle: "Web Solutions Developer & SEO Specialist",
-        description: "Diseñé un portal corporativo institucional para digitalizar el catálogo de servicios médicos y mejorar su visibilidad en buscadores.",
-        date: "noviembre 2022 - enero 2023"
-      },
-    ],
     projects: [
+      {
+        icon: "monitor-cog",
+        title: "Sistema de Gestión de Caja",
+        subtitle: "Proyecto de práctica",
+        description: "Sistema para atender clientes, asignar cajeros, generar turnos y cobrar mensualidades, basado en el enunciado de una prueba técnica. Una sola API en ASP.NET Core sirve a dos frontends: uno en Next.js y otro en Angular. Todo el proyecto se levanta con Docker.",
+        date: "sep 2026",
+        technologies: [
+          {
+            icon: "devicon-dotnetcore-plain",
+            name: ".NET"
+          },
+          {
+            icon: "devicon-csharp-plain",
+            name: "C#"
+          },
+          {
+            icon: "devicon-microsoftsqlserver-plain",
+            name: "Microsoft SQL Server"
+          },
+          {
+            icon: "devicon-nextjs-original-wordmark",
+            name: "Next.js"
+          },
+          {
+            icon: "devicon-react-original",
+            name: "React"
+          },
+          {
+            icon: "devicon-angular-plain",
+            name: "Angular"
+          },
+          {
+            icon: "devicon-docker-plain",
+            name: "Docker"
+          }
+        ],
+        github: "https://github.com/kenny-rodriguez-dev/Sistema-Cajas"
+      },
       {
         icon: "monitor-smartphone",
         title: "Scriptor",
-        subtitle: "Sitio web de recursos para currículums",
-        description: "Como un proyecto freelance, elaboré un sitio web para brindar a los usuarios un recurso informativo sobre la elaboración de currículums. El objetivo fue crear una plataforma de recursos visualmente atractiva y fácil de navegar, que ofreciera artículos y guías de calidad para profesionales.",
+        subtitle: "Proyecto freelance",
+        description: "Sitio web para Scriptor, un servicio de redacción de currículums. Armé componentes reutilizables y un diseño que se adapta a móvil y escritorio.",
+        date: "abr 2025 - nov 2025",
         technologies: [
-          {
-            icon: "devicon-nodejs-plain",
-            name: "Node.js"
-          },
           {
             icon: "devicon-nextjs-original-wordmark",
             name: "Next.js"
@@ -177,15 +182,12 @@ export class PortfolioDataService {
         github: "https://github.com/kenny-rodriguez-dev/Scriptor-2025"
       },
       {
-        icon: "monitor-cog",
+        icon: "building-2",
         title: "MiSgro",
-        subtitle: "Aplicación web E-commerce",
-        description: "Construí un prototipo de un sistema de comercio electrónico que permite una gestión integral de productos y facilita la compra de artículos en línea.",
+        subtitle: "Prototipo de tienda en línea para un negocio familiar",
+        description: "Tienda en línea con catálogo, carrito, pedidos y un panel de administración con gráficos de ventas. El frontend en Next.js consume una API en .NET con base de datos en SQL Server. La demo tiene cuentas de prueba para entrar como cliente, supervisor o administrador.",
+        date: "oct 2024 - ago 2025",
         technologies: [
-          {
-            icon: "devicon-nodejs-plain",
-            name: "Node.js"
-          },
           {
             icon: "devicon-nextjs-original-wordmark",
             name: "Next.js"
@@ -224,10 +226,11 @@ export class PortfolioDataService {
         github: "https://github.com/kenny-rodriguez-dev/MiSgro-2025"
       },
       {
-        icon: "monitor-play",
+        icon: "university",
         title: "Reserva a visitantes",
-        subtitle: "Aplicación web de gestión de visitas",
-        description: "Diseñé e implementé un sistema de agendamiento de citas con integración IoT (ESP32-CAM) para la Universidad Estatal de Milagro (UNEMI). La plataforma funciona como un prototipo intuitivo que permite a los estudiantes reservar, eficientemente, reuniones con docentes o personal administrativo, simplificando la coordinación y optimizando la gestión del tiempo para ambas partes.",
+        subtitle: "Proyecto de titulación, UNEMI",
+        description: "Aplicación para agendar visitas a la universidad, con roles, horarios y permisos. Cada visita aprobada genera un código QR, y una cámara ESP32-CAM lo lee para registrar la entrada. La demo tiene cuentas de prueba para cada rol.",
+        date: "sep 2023 - feb 2024",
         technologies: [
           {
             icon: "devicon-django-plain",
@@ -247,10 +250,11 @@ export class PortfolioDataService {
         github: "https://github.com/kenny-rodriguez-dev/Reserva-a-visitantes-2024"
       },
       {
-        icon: "monitor",
+        icon: "hospital",
         title: "Vitalcen",
-        subtitle: "Sitio web estático para centro médico",
-        description: "Desarrollé este sitio web para brindar a los pacientes acceso rápido a información clave como servicios, horarios y contacto, estableciendo una identidad profesional y confiable para la clínica.",
+        subtitle: "Prácticas preprofesionales, Centro Médico Vitalcen",
+        description: "Sitio web del centro médico, con sus especialidades, servicios de laboratorio, horarios y contacto. Definí los requisitos con la administración y lo desarrollé con SEO local.",
+        date: "nov 2022 - ene 2023",
         technologies: [
           {
             icon: "devicon-html5-plain",
@@ -275,14 +279,9 @@ export class PortfolioDataService {
         icon: "graduation-cap",
         title: "Universidad Estatal de Milagro",
         subtitle: "Ingeniero de Software",
-        description: `Formación integral centrada en el ciclo de vida completo 
-        del desarrollo de software (SDLC). Adquisición de competencias sólidas 
-        en arquitectura de software, patrones de diseño, estructuras de datos y 
-        algoritmia, complementada con la gestión de bases de datos y la aplicación 
-        de metodologías ágiles para la creación de soluciones escalables.`,
+        description: "Carrera de tercer nivel centrada en el desarrollo de software: programación, bases de datos, arquitectura y metodologías ágiles. Título registrado en la SENESCYT.",
         date: "2018 - 2024",
-        location: "Milagro, Ecuador",
-        certificate: "/assets/data/titulo.pdf"
+        location: "Milagro, Ecuador"
       }
     ]
   };

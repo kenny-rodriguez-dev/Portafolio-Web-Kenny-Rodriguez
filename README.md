@@ -1,98 +1,44 @@
 # Portafolio Web - Kenny Rodríguez
 
-Este es mi **Portafolio Web Profesional**, un proyecto Front-End moderno desarrollado con **Angular**, enfocado en presentar de forma clara, visual e interactiva mi perfil profesional, experiencia, proyectos y formación como desarrollador.
+Mi portafolio personal, hecho con **Angular**. Aquí reúno mis proyectos con su código y sus demos, las tecnologías que uso y mi CV.
 
-El sitio está diseñado con una fuerte atención al **detalle visual**, **experiencia de usuario** y **buenas prácticas de desarrollo**, combinando animaciones, componentes reutilizables y un diseño completamente responsivo.
-
----
-
-## Estado del Portafolio
-
-Este portafolio está **completo y funcional**.  
-Está orientado a **reclutadores y equipos técnicos** que deseen evaluar mis habilidades en desarrollo Front-End, arquitectura de componentes y diseño de interfaces modernas.
+**Ver en línea:** https://portafolio-web-kenny-rodriguez.vercel.app
 
 ---
 
-## Características Principales
+## Qué tiene
 
-- **Diseño Visual Avanzado y Animaciones**  
-  Uso intensivo de **SCSS**, animaciones personalizadas, efectos hover y transiciones suaves para una experiencia moderna y profesional.
+- **Proyectos** con descripción, tecnologías, captura, demo y repositorio.
+- **Fondo animado** con partículas que siguen al cursor, hecho con Canvas y ajustado para que no pese en móviles.
+- **Diseño adaptable** a móvil, tablet y escritorio.
+- **Componentes reutilizables:** botones con iconos, insignias, tarjetas y visor de imágenes.
+- **Datos en un solo archivo:** todo el contenido está en `portafolio-kenny-rodriguez/src/app/services/portfolio-data.service.ts`, así que agregar un proyecto no obliga a tocar las pantallas.
 
-- **Fondo Interactivo**  
-  Implementación de un fondo animado con partículas dinámicas, interacciones con el cursor, efectos de red y optimización específica para dispositivos móviles.
+## Tecnologías
 
-- **Secciones Claramente Definidas**  
-  - Sobre mí  
-  - Tecnologías
-  - Experiencia profesional
-  - Proyectos
-  - Formación  
-  - Información de contacto y redes profesionales
-
-- **Componentes UI Personalizados**  
-  Botones con iconos, badges tecnológicos, tarjetas informativas y componentes interactivos diseñados desde cero.
-
-- **Iconografía Moderna**  
-  Integración de **Lucide Icons** para una interfaz limpia, consistente y profesional.
-
-- **Diseño 100% Responsivo**  
-  Adaptación completa a dispositivos móviles, tablets y escritorio, con ajustes visuales específicos por breakpoint.
-
-- **Buenas Prácticas de Front-End**  
-  Código tipado, separación de responsabilidades, componentes reutilizables y enfoque en mantenibilidad.
+- Angular 20 (componentes standalone) y TypeScript
+- SCSS y HTML
+- Canvas API
+- Lucide Angular y Devicon para los iconos
+- Vercel para publicarlo
 
 ---
 
-## Tecnologías Utilizadas
+## Cómo ejecutarlo en tu computadora
 
-- **Angular** (Standalone Components)
-- **TypeScript**
-- **SCSS**
-- **HTML5**
-- **Canvas API** (animaciones personalizadas)
-- **Lucide Angular** (iconografía)
-
----
-
-## Requisitos Previos
-
-Para ejecutar el proyecto localmente necesita tener instalado:
-
-- **Node.js** (versión 16 o superior)
-- **Angular CLI**
-
----
-
-## Configuración y Ejecución del Proyecto
-
-### 1. Clonar el Repositorio
+Necesitas Node.js 20.19 o más reciente.
 
 ```bash
-git clone https://github.com/kenny-rodriguez-dev/portafolio-kenny-rodriguez.git
-cd portafolio-kenny-rodriguez
+git clone https://github.com/kenny-rodriguez-dev/Portafolio-Web-Kenny-Rodriguez.git
+cd Portafolio-Web-Kenny-Rodriguez/portafolio-kenny-rodriguez
+npm install
+npm start
 ```
 
-#### 2. Instalar Dependencias
-
-1.  Instale las dependencias de Node.js:
-
-    ```bash
-    npm install
-    ```
-
-2.  Ejecute el proyecto en modo de desarrollo:
-
-    ```bash
-    ng serve
-    ```
-
-La aplicación estará disponible en `http://localhost:4200`.
+Abre http://localhost:4200.
 
 ---
 
 ## Autor
 
-* **Kenny Rodríguez**
-* [Perfil de LinkedIn](https://www.linkedin.com/in/kennyrodriguezm/)
-
----
+**Kenny Rodríguez** · [LinkedIn](https://www.linkedin.com/in/kennyrodriguezm/) · [GitHub](https://github.com/kenny-rodriguez-dev)
