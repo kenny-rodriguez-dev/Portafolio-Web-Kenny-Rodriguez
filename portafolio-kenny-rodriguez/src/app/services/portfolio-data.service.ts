@@ -151,6 +151,7 @@ export class PortfolioDataService {
             name: "Docker"
           }
         ],
+        image: "/assets/captura_caja.png",
         github: "https://github.com/kenny-rodriguez-dev/Sistema-Cajas"
       },
       {
