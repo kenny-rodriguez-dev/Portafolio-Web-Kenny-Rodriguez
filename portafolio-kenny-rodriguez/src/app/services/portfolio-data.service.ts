@@ -120,7 +120,7 @@ export class PortfolioDataService {
         title: "Sistema de Gestión de Caja",
         subtitle: "Proyecto de práctica",
         description: "Sistema para atender clientes, asignar cajeros, generar turnos y cobrar mensualidades, basado en el enunciado de una prueba técnica. Una sola API en ASP.NET Core sirve a dos frontends: uno en Next.js y otro en Angular. Todo el proyecto se levanta con Docker.",
-        date: "sep 2026",
+        date: "sep - dic 2026",
         technologies: [
           {
             icon: "devicon-dotnetcore-plain",
@@ -186,8 +186,8 @@ export class PortfolioDataService {
         icon: "building-2",
         title: "MiSgro",
         subtitle: "Prototipo de tienda en línea para un negocio familiar",
-        description: "Tienda en línea con catálogo, carrito, pedidos y un panel de administración con gráficos de ventas. El frontend en Next.js consume una API en .NET con base de datos en SQL Server. La demo tiene cuentas de prueba para entrar como cliente, supervisor o administrador.",
-        date: "oct 2024 - dic 2025",
+        description: "Tienda en línea con catálogo, carrito, cupones, opiniones, pedidos y un panel de administración con gráficos de ventas. El frontend en Next.js consume una API en .NET con SQL Server, con pruebas automáticas y Docker. Lo trabajé por etapas. La demo tiene cuentas de prueba para entrar como cliente, supervisor o administrador.",
+        date: "oct 2024 - dic 2026",
         technologies: [
           {
             icon: "devicon-nextjs-original-wordmark",

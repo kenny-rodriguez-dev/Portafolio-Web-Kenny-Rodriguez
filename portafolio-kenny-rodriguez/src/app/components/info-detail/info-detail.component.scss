@@ -177,11 +177,12 @@
     cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23FF6B35" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'), pointer !important;
   }
 
-  width: auto;
-  height: 200px;
-  // CORRECCIÓN: Asegurar dimensiones consistentes para todas las imágenes
-  min-width: 200px;
-  max-width: 300px;
+  // Todas las imágenes miden lo mismo, para que queden alineadas
+  flex: 0 0 300px;
+  width: 300px;
+  height: auto;
+  aspect-ratio: 1366 / 700; // La forma de las capturas, para que no se recorten
+  align-self: flex-start;
   border-radius: 8px;
   object-fit: cover;
   border: 2px solid rgba(50, 150, 255, 0.3);
@@ -194,11 +195,14 @@
     box-shadow: 0 12px 35px rgba(30, 100, 200, 0.5);
   }
 
+  @media (max-width: 1024px) {
+    flex-basis: 220px;
+    width: 220px;
+  }
+
   @media (max-width: 768px) {
+    flex: none;
     width: 100%;
-    height: 180px;
-    min-width: unset;
-    max-width: 100%;
     // Mejor contraste de bordes en móviles
     border: 2px solid rgba(70, 160, 255, 0.5);
     box-shadow: 0 6px 20px rgba(30, 100, 200, 0.4);
@@ -215,15 +219,14 @@
   flex-direction: column;
   gap: 8px;
   align-items: flex-end;
+  // Ancho fijo: así la fecha no empuja la imagen y todas empiezan en el mismo punto
+  flex: 0 0 170px;
 
   @media (max-width: 768px) {
+    flex: none;
     flex-direction: row;
-    flex-wrap: wrap; // Allow wrapping if space is tight
-    justify-content: flex-end; // Align like desktop by default or center?
-    // Actually, user liked Experience which is maybe just one item.
-    // Let's try gap-based and remove space-between forcing properties.
+    flex-wrap: wrap;
     justify-content: flex-start;
-    gap: 8px;
   }
 }
 
