@@ -119,7 +119,7 @@ export class PortfolioDataService {
         icon: "monitor-cog",
         title: "Sistema de Gestión de Caja",
         subtitle: "Proyecto de práctica",
-        description: "Sistema para atender clientes, asignar cajeros, generar turnos y cobrar mensualidades, basado en el enunciado de una prueba técnica. Una sola API en ASP.NET Core sirve a dos frontends: uno en Next.js y otro en Angular. Todo el proyecto se levanta con Docker.",
+        description: "Sistema para atender clientes, asignar cajeros, generar turnos y cobrar mensualidades, basado en el enunciado de una prueba técnica. Una sola API en ASP.NET Core, con arquitectura hexagonal y pruebas automáticas, sirve a dos frontends: uno en Next.js y otro en Angular. Todo el proyecto se levanta con Docker.",
         date: "sep - dic 2026",
         technologies: [
           {
