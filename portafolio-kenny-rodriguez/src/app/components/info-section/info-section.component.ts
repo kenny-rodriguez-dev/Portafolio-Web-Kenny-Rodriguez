@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Info } from '../../models/portfolio.models';
 import { InfoDetailComponent } from '../info-detail/info-detail.component';
 
+// Sección con título y una lista de tarjetas
 @Component({
   selector: 'app-info-section',
   standalone: true,

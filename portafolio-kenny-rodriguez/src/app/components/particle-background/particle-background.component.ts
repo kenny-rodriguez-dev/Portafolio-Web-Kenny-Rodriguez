@@ -2,6 +2,7 @@ import { Component, OnInit, OnDestroy, ElementRef, ViewChild, AfterViewInit, Inj
 import { isPlatformBrowser } from '@angular/common';
 import { CommonModule } from '@angular/common';
 
+// Un punto del fondo
 interface Particle {
   x: number;
   y: number;
@@ -19,6 +20,7 @@ interface Particle {
   trailLength: number;
 }
 
+// Onda que sale al hacer clic
 interface Ripple {
   x: number;
   y: number;
@@ -29,6 +31,7 @@ interface Ripple {
   color: { r: number; g: number; b: number };
 }
 
+// Símbolo de código que sale al mantener el clic
 interface CodeBurst {
   x: number;
   y: number;
@@ -40,6 +43,7 @@ interface CodeBurst {
   color: { r: number; g: number; b: number };
 }
 
+// Luz que viaja entre dos puntos
 interface NetworkPulse {
   start: { x: number; y: number };
   end: { x: number; y: number };
@@ -48,6 +52,7 @@ interface NetworkPulse {
   color: { r: number; g: number; b: number };
 }
 
+// Fondo animado con puntos que se unen con líneas
 @Component({
   selector: 'app-particle-background',
   standalone: true,
@@ -81,6 +86,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
 
+  // En el celular se usan menos puntos para que no vaya lento
   ngOnInit() {
     if (this.isBrowser) {
       this.checkMobileDevice();
@@ -89,6 +95,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
     }
   }
 
+  // Prepara el dibujo y empieza la animación
   ngAfterViewInit() {
     if (this.isBrowser) {
       const canvas = this.canvasRef.nativeElement;
@@ -100,6 +107,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
     }
   }
 
+  // Al salir se detiene la animación
   ngOnDestroy() {
     if (this.isBrowser) {
       if (this.animationId) {
@@ -112,6 +120,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
     }
   }
 
+  // Revisa si es un celular o una tablet
   private checkMobileDevice() {
     if (!this.isBrowser) return;
     
@@ -121,6 +130,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
       window.matchMedia("(hover: none) and (pointer: coarse)").matches;
   }
 
+  // El dibujo ocupa toda la ventana
   private resizeCanvas() {
     if (!this.isBrowser) return;
     
@@ -129,6 +139,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
     canvas.height = window.innerHeight;
   }
 
+  // Crea todos los puntos
   private createParticles() {
     this.particles = [];
     for (let i = 0; i < this.particleCount; i++) {
@@ -136,6 +147,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
     }
   }
 
+  // Crea un punto en un lugar al azar
   private createParticle(): Particle {
     const canvas = this.canvasRef.nativeElement;
     return {
@@ -156,6 +168,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
     };
   }
 
+  // Mueve un punto
   private updateParticle(particle: Particle) {
     const canvas = this.canvasRef.nativeElement;
     
@@ -171,6 +184,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
     
     particle.pulsePhase += this.isMobile ? 0.015 : 0.025;
     
+    // Si llega al borde, rebota
     if (particle.x < 0 || particle.x > canvas.width) particle.vx *= -0.8;
     if (particle.y < 0 || particle.y > canvas.height) particle.vy *= -0.8;
     
@@ -182,11 +196,13 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
       const dy = this.mouse.y - particle.y;
       const distance = Math.sqrt(dx * dx + dy * dy);
       
+      // Si el mouse está cerca, el punto cambia de tamaño y de color
       if (distance < this.mouse.radius) {
         const force = (this.mouse.radius - distance) / this.mouse.radius;
         const angle = Math.atan2(dy, dx);
         
         if (this.isMouseDown) {
+          // Con el clic presionado el punto se acerca
           particle.vx += Math.cos(angle) * force * (this.isMobile ? 0.15 : 0.2);
           particle.vy += Math.sin(angle) * force * (this.isMobile ? 0.15 : 0.2);
           particle.radius = particle.originalRadius * (1 + force * (this.isMobile ? 2 : 4));
@@ -197,6 +213,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
           };
           particle.energy = Math.min(1, particle.energy + force * 0.15);
         } else {
+          // Sin clic, se aleja
           const repulsionForce = force * (this.isMobile ? 0.05 : 0.1);
           particle.vx -= Math.cos(angle) * repulsionForce;
           particle.vy -= Math.sin(angle) * repulsionForce;
@@ -209,6 +226,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
         }
         particle.opacity = Math.min(1, particle.originalOpacity + force * 0.6);
       } else {
+        // Lejos del mouse vuelve poco a poco a su forma normal
         particle.radius = particle.radius * 0.95 + particle.originalRadius * 0.05;
         particle.opacity = particle.opacity * 0.95 + particle.originalOpacity * 0.05;
         particle.color.r = particle.color.r * 0.95 + 30 * 0.05;
@@ -219,6 +237,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
     }
     
     const speed = Math.sqrt(particle.vx * particle.vx + particle.vy * particle.vy);
+    // Si va muy lento, se le da un empujón
     if (speed < particle.baseSpeed * 0.7) {
       particle.vx += (Math.random() - 0.5) * (this.isMobile ? 0.08 : 0.15);
       particle.vy += (Math.random() - 0.5) * (this.isMobile ? 0.08 : 0.15);
@@ -229,6 +248,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
     particle.vy = Math.max(-maxSpeed, Math.min(maxSpeed, particle.vy * 0.995));
   }
 
+  // Dibuja un punto
   private drawParticle(particle: Particle) {
     if (!this.isMobile && particle.trail.length > 0) {
       particle.trail.forEach((point, index) => {
@@ -269,6 +289,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
     }
   }
 
+  // Une con una línea los puntos que están cerca
   private connectParticles() {
     for (let i = 0; i < this.particles.length; i++) {
       for (let j = i + 1; j < this.particles.length; j++) {
@@ -296,6 +317,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
     }
   }
 
+  // Crea una luz que va de un punto a otro
   private createNetworkPulse(particle1: Particle, particle2: Particle) {
     this.networkPulses.push({
       start: { x: particle1.x, y: particle1.y },
@@ -306,6 +328,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
     });
   }
 
+  // Efecto al hacer clic
   private createClickEffect(x: number, y: number) {
     const waveCount = this.isMobile ? 2 : 4;
     for (let i = 0; i < waveCount; i++) {
@@ -323,6 +346,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
     }
   }
 
+  // Saca símbolos de código desde el mouse
   private spawnCodeElements(x: number, y: number) {
     const spawnCount = this.isMobile ? 3 : 5;
     for (let i = 0; i < spawnCount; i++) {
@@ -346,6 +370,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
     }
   }
 
+  // Mueve y dibuja los efectos, y borra los que ya terminaron
   private updateEffects() {
     this.ripples = this.ripples.filter(ripple => {
       ripple.radius += ripple.speed;
@@ -412,6 +437,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
     }
   }
 
+  // Círculo de luz que sigue al mouse
   private drawCursor() {
     if (this.mouse.x && this.mouse.y && !this.isMobile) {
       const time = Date.now() * 0.01;
@@ -465,6 +491,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
     }
   }
 
+  // Dibuja todo otra vez en cada cuadro
   private animate = () => {
     if (!this.isBrowser) return;
     
@@ -494,6 +521,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
     this.animationId = requestAnimationFrame(this.animate);
   }
 
+  // Escucha el mouse, el toque y el tamaño de la ventana
   private setupEventListeners() {
     if (!this.isBrowser) return;
     
@@ -503,7 +531,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
     document.addEventListener('mousedown', this.onMouseDown);
     document.addEventListener('mouseup', this.onMouseUp);
     
-    // Touch events con passive true para permitir scroll
+    // Con passive la página se puede seguir deslizando
     document.addEventListener('touchstart', this.onTouchStart, { passive: true });
     document.addEventListener('touchmove', this.onTouchMove, { passive: true });
     document.addEventListener('touchend', this.onTouchEnd, { passive: true });
@@ -513,6 +541,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
     document.addEventListener('visibilitychange', this.onVisibilityChange);
   }
 
+  // Deja de escuchar los eventos
   private removeEventListeners() {
     if (!this.isBrowser) return;
     
@@ -579,7 +608,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
       this.touchStartY = touch.clientY;
       this.isScrolling = false;
       
-      // Activar efectos inmediatamente
+      // El efecto empieza apenas se toca la pantalla
       this.mouse.x = touch.clientX;
       this.mouse.y = touch.clientY;
       this.isMouseDown = true;
@@ -599,7 +628,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
       const deltaX = Math.abs(touch.clientX - this.touchStartX);
       const deltaY = Math.abs(touch.clientY - this.touchStartY);
       
-      // Si se mueve más de 10px, es scroll
+      // Si el dedo se movió más de 10 px, está bajando por la página
       if (deltaX > 10 || deltaY > 10) {
         this.isScrolling = true;
         this.isMouseDown = false;
@@ -609,7 +638,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
         this.mouse.x = null;
         this.mouse.y = null;
       } else if (!this.isScrolling) {
-        // Si no está scrolleando, actualizar posición del mouse
+        // Si no, el efecto sigue al dedo
         this.mouse.x = touch.clientX;
         this.mouse.y = touch.clientY;
       }
@@ -648,6 +677,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
     }
   }
 
+  // Al girar el celular se vuelven a crear los puntos
   private onOrientationChange = () => {
     setTimeout(() => {
       this.resizeCanvas();
@@ -655,6 +685,7 @@ export class ParticleBackgroundComponent implements OnInit, AfterViewInit, OnDes
     }, 100);
   }
 
+  // Si cambian de pestaña, la animación se pausa
   private onVisibilityChange = () => {
     if (!this.isBrowser) return;
     

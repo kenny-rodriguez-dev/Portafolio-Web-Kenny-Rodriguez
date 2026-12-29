@@ -1,40 +1,38 @@
 <div class="portfolio-container">
-  <!-- Particle Background -->
+  <!-- Fondo con puntos en movimiento -->
   <app-particle-background></app-particle-background>
 
-  <!-- Main Content -->
+  <!-- Contenido -->
   <div class="main-content">
     <div class="content-wrapper">
-      <!-- Header -->
+      <!-- Foto, nombre y contacto -->
       <app-header [data]="data"></app-header>
 
-      <!-- About Section -->
+      <!-- Sobre mí -->
       <app-about [description]="data.about"></app-about>
 
-      <!-- Divider -->
       <div class="divider"></div>
 
-      <!-- Tech Stack -->
+      <!-- Tecnologías -->
       <app-tech-stack [technologies]="data.technologies"></app-tech-stack>
 
-      <!-- Projects Section -->
+      <!-- Proyectos -->
       <app-info-section title="Proyectos" [items]="data.projects">
       </app-info-section>
 
-      <!-- Training Section -->
+      <!-- Formación -->
       <app-info-section title="Formación" [items]="data.training">
       </app-info-section>
 
-      <!-- Divider -->
       <div class="divider"></div>
 
-      <!-- Footer -->
+      <!-- Pie de página -->
       <app-footer></app-footer>
     </div>
   </div>
 </div>
 
-<!-- Image Modal -->
+<!-- Imagen en grande -->
 <div class="image-modal-overlay" *ngIf="selectedImage" [class.closing]="isClosing" (click)="closeImageModal()">
   <div class="image-modal-content" (click)="$event.stopPropagation()">
     <button class="close-button" (click)="closeImageModal()">

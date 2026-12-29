@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IconButtonComponent } from '../icon-button/icon-button.component';
 
+// Pie de página
 @Component({
   selector: 'app-footer',
   standalone: true,
@@ -10,5 +11,5 @@ import { IconButtonComponent } from '../icon-button/icon-button.component';
   styleUrls: ['./footer.component.scss']
 })
 export class FooterComponent {
-  year = new Date().getFullYear(); // Año actual para el pie de página
+  year = new Date().getFullYear(); // Año actual
 }

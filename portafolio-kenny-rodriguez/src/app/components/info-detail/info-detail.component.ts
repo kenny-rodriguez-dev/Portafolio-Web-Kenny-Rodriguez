@@ -5,6 +5,7 @@ import { PortfolioDataService } from '../../services/portfolio-data.service';
 import { IconBadgeComponent } from '../icon-badge/icon-badge.component';
 import { IconButtonComponent } from '../icon-button/icon-button.component';
 
+// Tarjeta de un proyecto o de un estudio
 @Component({
   selector: 'app-info-detail',
   standalone: true,
@@ -17,6 +18,7 @@ export class InfoDetailComponent {
 
   constructor(private portfolioService: PortfolioDataService) { }
 
+  // Al hacer clic en la imagen se ve en grande
   onImageClick() {
     if (this.info.image) {
       this.portfolioService.openImage(this.info.image);

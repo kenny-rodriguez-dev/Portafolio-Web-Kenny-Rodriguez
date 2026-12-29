@@ -35,7 +35,7 @@
     padding: 2rem 1rem;
     gap: 24px;
     border-radius: 0;
-    // Fondo completamente transparente para ver las partículas
+    // En el celular no hay fondo, para que se vean los puntos
     background: transparent;
     backdrop-filter: none;
     border: none;
@@ -63,7 +63,6 @@
 
   @media (max-width: 768px) {
     margin: 0.5rem 0;
-    // Divider más visible en móviles
     background: linear-gradient(90deg,
         transparent 0%,
         rgba(50, 150, 255, 0.5) 25%,
@@ -99,7 +98,7 @@
   }
 }
 
-// Modal Styles
+// Imagen en grande
 .image-modal-overlay {
   position: fixed;
   top: 0;
@@ -138,7 +137,7 @@
 
 .close-button {
   position: absolute;
-  top: -30px; // Moved down as requested
+  top: -30px;
   right: -40px;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.2);

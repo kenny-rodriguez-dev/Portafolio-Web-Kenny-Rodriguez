@@ -1,3 +1,4 @@
+// Datos de contacto
 export interface Media {
   email: string;
   cv: string;
@@ -5,11 +6,13 @@ export interface Media {
   likedin: string;
 }
 
+// Tecnología con su ícono
 export interface Technology {
   icon: string;
   name: string;
 }
 
+// Datos de un proyecto o de un estudio
 export interface Info {
   icon: string;
   title: string;
@@ -24,6 +27,7 @@ export interface Info {
   github?: string;
 }
 
+// Datos de una tarjeta extra
 export interface Extra {
   image: string;
   title: string;
@@ -31,6 +35,7 @@ export interface Extra {
   url: string;
 }
 
+// Todos los datos de la página
 export interface PortfolioData {
   title: string;
   description: string;

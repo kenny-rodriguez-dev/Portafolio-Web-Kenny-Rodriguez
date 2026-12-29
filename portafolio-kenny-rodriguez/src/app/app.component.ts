@@ -10,6 +10,7 @@ import { TechStackComponent } from './components/tech-stack/tech-stack.component
 import { InfoSectionComponent } from './components/info-section/info-section.component';
 import { FooterComponent } from './components/footer/footer.component';
 
+// Componente principal: junta todas las partes de la página
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -39,6 +40,7 @@ export class AppComponent implements OnInit {
   selectedImage: string | null = null;
   isClosing: boolean = false;
 
+  // Al abrir la página se cargan los datos y se espera por si abren una imagen
   ngOnInit() {
     this.data = this.portfolioService.getData();
     if (this.isBrowser) {
@@ -50,32 +52,33 @@ export class AppComponent implements OnInit {
     });
   }
 
+  // Cierra la imagen grande
   closeImageModal() {
     this.isClosing = true;
     setTimeout(() => {
       this.portfolioService.closeImage();
       this.isClosing = false;
-    }, 300); // 300ms matches animation duration
+    }, 300); // Espera a que termine la animación
   }
 
+  // Pone el título y la descripción que se ven al compartir el enlace
   private setPageMetadata() {
     if (!this.isBrowser) return;
 
     document.title = this.data.title;
 
-    // Set meta tags
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
       metaDescription.setAttribute('content', this.data.description);
     }
 
-    // Set Open Graph meta tags
     this.setMetaTag('og:title', this.data.title);
     this.setMetaTag('og:description', this.data.description);
     this.setMetaTag('og:image', new URL(this.data.image, window.location.origin).href);
     this.setMetaTag('theme-color', '#1e64c8');
   }
 
+  // Cambia una etiqueta meta, y si no existe la crea
   private setMetaTag(name: string, content: string) {
     if (!this.isBrowser) return;
 

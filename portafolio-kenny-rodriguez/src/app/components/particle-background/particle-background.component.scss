@@ -5,10 +5,10 @@
   width: 100%;
   height: 100%;
   z-index: -1;
-  pointer-events: none; // Cambio importante: no capturar eventos del mouse/touch
+  pointer-events: none; // Así el fondo no tapa los clics
   cursor: none;
   
   @media (max-width: 768px) {
-    pointer-events: none; // Asegurar que no interfiera con el scroll en móviles
+    pointer-events: none;
   }
 }

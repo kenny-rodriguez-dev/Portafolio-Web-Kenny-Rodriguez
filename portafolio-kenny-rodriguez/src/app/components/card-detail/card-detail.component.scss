@@ -6,7 +6,6 @@
   border-radius: 16px;
   overflow: hidden;
   transition: all 0.4s ease;
-  // CORRECCIÓN: Cursor de terminal para sección Extra
   cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23FF6B35" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'), pointer !important;
   display: block;
   width: 100%;
@@ -27,13 +26,12 @@
     }
   }
 
-  // Mejoras para móviles
+  // En el celular los colores son más claros para que se lea mejor
   @media (max-width: 768px) {
     background: rgba(15, 25, 45, 0.6);
     border: 1px solid rgba(50, 150, 255, 0.4);
     backdrop-filter: blur(12px);
     box-shadow: 0 6px 20px rgba(30, 100, 200, 0.2);
-    // En móviles usar cursor por defecto
     cursor: pointer !important;
 
     &:hover {
@@ -95,7 +93,6 @@
   font-weight: 700;
   margin: 0 0 8px 0;
 
-  // Mejor contraste en móviles
   @media (max-width: 768px) {
     color: rgba(220, 235, 255, 0.98);
     font-size: 16px;
@@ -109,7 +106,6 @@
   line-height: 1.5;
   margin: 0;
 
-  // Mejor contraste en móviles
   @media (max-width: 768px) {
     color: rgba(180, 200, 235, 0.95);
     font-size: 14px;

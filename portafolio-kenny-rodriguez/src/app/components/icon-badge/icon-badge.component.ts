@@ -6,6 +6,7 @@ import {
   University, UserStar
 } from 'lucide-angular';
 
+// Ícono de cada proyecto
 @Component({
   selector: 'app-icon-badge',
   standalone: true,

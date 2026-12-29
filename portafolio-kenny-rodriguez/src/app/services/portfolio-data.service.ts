@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { PortfolioData } from '../models/portfolio.models';
 
+// Aquí están todos los datos del portafolio y la imagen que está abierta
 @Injectable({
   providedIn: 'root'
 })
@@ -9,10 +10,12 @@ export class PortfolioDataService {
   private selectedImageSource = new BehaviorSubject<string | null>(null);
   selectedImage$ = this.selectedImageSource.asObservable();
 
+  // Abre una imagen en grande
   openImage(imageUrl: string) {
     this.selectedImageSource.next(imageUrl);
   }
 
+  // Cierra la imagen
   closeImage() {
     this.selectedImageSource.next(null);
   }
@@ -119,7 +122,7 @@ export class PortfolioDataService {
         icon: "monitor-cog",
         title: "Sistema de Gestión de Caja",
         subtitle: "Proyecto de práctica",
-        description: "Sistema para atender clientes, asignar cajeros, generar turnos y cobrar mensualidades, basado en el enunciado de una prueba técnica. Una sola API en ASP.NET Core, con arquitectura hexagonal y pruebas automáticas, sirve a dos frontends: uno en Next.js y otro en Angular. Todo el proyecto se levanta con Docker. La demo tiene cuentas de prueba para entrar como administrador, gestor o cajero.",
+        description: "Sistema para atender clientes, generar turnos y cobrar mensualidades, basado en el enunciado de una prueba técnica. Una sola API en ASP.NET Core, con arquitectura hexagonal y pruebas automáticas, sirve a dos frontends: Next.js y Angular. La demo tiene cuentas de prueba para cada rol.",
         date: "sep - dic 2026",
         technologies: [
           {

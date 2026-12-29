@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Extra } from '../../models/portfolio.models';
 import { CardDetailComponent } from '../card-detail/card-detail.component';
 
+// Lista de tarjetas extra
 @Component({
   selector: 'app-extra',
   standalone: true,

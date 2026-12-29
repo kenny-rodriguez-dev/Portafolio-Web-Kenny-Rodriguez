@@ -4,11 +4,11 @@
   align-items: center;
   gap: 8px;
   width: 100%;
-  padding: 24px 0 32px; // Más espacio abajo
+  padding: 24px 0 32px;
   animation: fadeIn 0.6s ease-out 0.5s both;
 
   @media (max-width: 768px) {
-    padding: 16px 0 40px; // Padding extra para móviles (por barras de navegación)
+    padding: 16px 0 40px; // Más espacio, porque el celular tiene su barra abajo
   }
 }
 

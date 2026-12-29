@@ -4,6 +4,7 @@ import { PortfolioData } from '../../models/portfolio.models';
 import { MediaComponent } from '../media/media.component';
 import { LucideAngularModule, MapPin } from 'lucide-angular';
 
+// Parte de arriba: foto, nombre y contacto
 @Component({
   selector: 'app-header',
   standalone: true,

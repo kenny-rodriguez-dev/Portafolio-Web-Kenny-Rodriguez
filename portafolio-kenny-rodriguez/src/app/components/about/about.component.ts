@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
+// Texto de "Sobre mí"
 @Component({
   selector: 'app-about',
   standalone: true,
