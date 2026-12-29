@@ -34,8 +34,20 @@ export class PortfolioDataService {
       github: "https://github.com/kenny-rodriguez-dev",
       likedin: "https://linkedin.com/in/kennyrodriguezm"
     },
-    about: "Soy Ingeniero de Software, graduado en 2024. Me dedico al desarrollo web full stack: hago el backend con .NET (C#) y SQL Server, y el frontend con React / Next.js o Angular. Mi proyecto más reciente es un sistema de gestión de caja con una API en .NET, dos frontends y Docker. Busco mi primer puesto como desarrollador junior, remoto o presencial en Guayaquil.",
+    about: "Soy Ingeniero de Software, graduado en 2024. Me dedico al desarrollo web full stack: hago el backend con .NET (C#) y SQL Server, y el frontend con React / Next.js o Angular. Mis proyectos más recientes son una tienda en línea y un sistema de gestión de caja, los dos con una API en .NET, Next.js y Docker. Busco mi primer puesto como desarrollador junior, remoto o presencial en Guayaquil.",
     technologies: [
+      {
+        icon: "devicon-typescript-plain",
+        name: "TypeScript"
+      },
+      {
+        icon: "devicon-javascript-plain",
+        name: "JavaScript"
+      },
+      {
+        icon: "devicon-react-original",
+        name: "React"
+      },
       {
         icon: "devicon-nextjs-original-wordmark",
         name: "Next.js"
@@ -53,18 +65,6 @@ export class PortfolioDataService {
         name: "CSS"
       },
       {
-        icon: "devicon-javascript-plain",
-        name: "Javascript"
-      },
-      {
-        icon: "devicon-typescript-plain",
-        name: "Typescript"
-      },
-      {
-        icon: "devicon-react-original",
-        name: "React"
-      },
-      {
         icon: "devicon-tailwindcss-original",
         name: "Tailwind CSS"
       },
@@ -73,32 +73,44 @@ export class PortfolioDataService {
         name: "Material UI"
       },
       {
-        icon: "devicon-dotnetcore-plain",
-        name: ".NET"
+        icon: "devicon-bootstrap-plain",
+        name: "Bootstrap"
       },
       {
         icon: "devicon-csharp-plain",
         name: "C#"
       },
       {
-        icon: "devicon-microsoftsqlserver-plain",
-        name: "Microsoft SQL Server"
+        icon: "devicon-dotnetcore-plain",
+        name: ".NET"
       },
       {
-        icon: "devicon-django-plain",
-        name: "Django"
+        icon: "devicon-entityframeworkcore-plain",
+        name: "Entity Framework Core"
+      },
+      {
+        icon: "devicon-microsoftsqlserver-plain",
+        name: "Microsoft SQL Server"
       },
       {
         icon: "devicon-python-plain",
         name: "Python"
       },
       {
+        icon: "devicon-django-plain",
+        name: "Django"
+      },
+      {
         icon: "devicon-postgresql-plain",
         name: "PostgreSQL"
       },
       {
-        icon: "devicon-postman-plain",
-        name: "Postman"
+        icon: "devicon-docker-plain",
+        name: "Docker"
+      },
+      {
+        icon: "devicon-azure-plain",
+        name: "Microsoft Azure"
       },
       {
         icon: "devicon-git-plain",
@@ -109,15 +121,67 @@ export class PortfolioDataService {
         name: "GitHub"
       },
       {
-        icon: "devicon-docker-plain",
-        name: "Docker"
+        icon: "devicon-swagger-plain",
+        name: "Swagger"
       },
       {
-        icon: "devicon-azure-plain",
-        name: "Microsoft Azure"
+        icon: "devicon-postman-plain",
+        name: "Postman"
+      },
+      {
+        icon: "devicon-visualstudio-plain",
+        name: "Visual Studio"
+      },
+      {
+        icon: "devicon-vscode-plain",
+        name: "VS Code"
       }
     ],
     projects: [
+      {
+        icon: "building-2",
+        title: "MiSgro",
+        subtitle: "Prototipo de tienda en línea para un negocio familiar",
+        description: "Tienda en línea con catálogo, carrito, cupones, opiniones, pedidos y un panel de administración con gráficos de ventas. El frontend en Next.js consume una API en .NET con SQL Server, con pruebas automáticas y Docker. Lo trabajé por etapas. La demo tiene cuentas de prueba para entrar como cliente, supervisor o administrador.",
+        date: "oct 2024 - dic 2026",
+        technologies: [
+          {
+            icon: "devicon-nextjs-original-wordmark",
+            name: "Next.js"
+          },
+          {
+            icon: "devicon-react-original",
+            name: "React"
+          },
+          {
+            icon: "devicon-tailwindcss-original",
+            name: "Tailwind CSS"
+          },
+          {
+            icon: "devicon-materialui-plain",
+            name: "Material UI"
+          },
+          {
+            icon: "devicon-dotnetcore-plain",
+            name: ".NET"
+          },
+          {
+            icon: "devicon-csharp-plain",
+            name: "C#"
+          },
+          {
+            icon: "devicon-microsoftsqlserver-plain",
+            name: "Microsoft SQL Server"
+          },
+          {
+            icon: "devicon-azure-plain",
+            name: "Microsoft Azure"
+          }
+        ],
+        image: "/assets/captura_misgro.png",
+        url: "https://misgro-app-erbpecfqf8cpeafd.brazilsouth-01.azurewebsites.net/",
+        github: "https://github.com/kenny-rodriguez-dev/MiSgro-2025"
+      },
       {
         icon: "monitor-cog",
         title: "Sistema de Gestión de Caja",
@@ -187,50 +251,6 @@ export class PortfolioDataService {
         github: "https://github.com/kenny-rodriguez-dev/Scriptor-2025"
       },
       {
-        icon: "building-2",
-        title: "MiSgro",
-        subtitle: "Prototipo de tienda en línea para un negocio familiar",
-        description: "Tienda en línea con catálogo, carrito, cupones, opiniones, pedidos y un panel de administración con gráficos de ventas. El frontend en Next.js consume una API en .NET con SQL Server, con pruebas automáticas y Docker. Lo trabajé por etapas. La demo tiene cuentas de prueba para entrar como cliente, supervisor o administrador.",
-        date: "oct 2024 - dic 2026",
-        technologies: [
-          {
-            icon: "devicon-nextjs-original-wordmark",
-            name: "Next.js"
-          },
-          {
-            icon: "devicon-react-original",
-            name: "React"
-          },
-          {
-            icon: "devicon-tailwindcss-original",
-            name: "Tailwind CSS"
-          },
-          {
-            icon: "devicon-materialui-plain",
-            name: "Material UI"
-          },
-          {
-            icon: "devicon-dotnetcore-plain",
-            name: ".NET"
-          },
-          {
-            icon: "devicon-csharp-plain",
-            name: "C#"
-          },
-          {
-            icon: "devicon-microsoftsqlserver-plain",
-            name: "Microsoft SQL Server"
-          },
-          {
-            icon: "devicon-azure-plain",
-            name: "Microsoft Azure"
-          }
-        ],
-        image: "/assets/captura_misgro.png",
-        url: "https://misgro-app-erbpecfqf8cpeafd.brazilsouth-01.azurewebsites.net/",
-        github: "https://github.com/kenny-rodriguez-dev/MiSgro-2025"
-      },
-      {
         icon: "university",
         title: "Reserva a visitantes",
         subtitle: "Proyecto de titulación, UNEMI",
@@ -271,7 +291,7 @@ export class PortfolioDataService {
           },
           {
             icon: "devicon-javascript-plain",
-            name: "Javascript"
+            name: "JavaScript"
           }
         ],
         image: "/assets/captura_vitalcen.png",
@@ -287,6 +307,14 @@ export class PortfolioDataService {
         description: "Carrera de tercer nivel centrada en el desarrollo de software: programación, bases de datos, arquitectura y metodologías ágiles. Título registrado en la SENESCYT.",
         date: "2018 - 2024",
         location: "Milagro, Ecuador"
+      },
+      {
+        icon: "book-open",
+        title: "Udemy",
+        subtitle: "Cursos de desarrollo web",
+        description: "Seis cursos terminados: JavaScript, TypeScript, React, Angular, C# y .NET con SQL Server y JWT. Los certificados están en mi LinkedIn.",
+        date: "jul - ago 2026",
+        location: "En línea"
       }
     ]
   };

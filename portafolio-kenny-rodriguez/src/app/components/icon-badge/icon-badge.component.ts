@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import {
   LucideAngularModule, Terminal, Rabbit, BarChart4, BugOff, Backpack, GraduationCap, BoxSelect,
   Hospital, Building2, Monitor, MonitorSmartphone, MonitorCog, MonitorPlay,
-  University, UserStar
+  University, UserStar, BookOpen
 } from 'lucide-angular';
 
 // Ícono de cada proyecto
@@ -33,6 +33,7 @@ export class IconBadgeComponent {
     'monitor-play': MonitorPlay,
     'university': University,
     'user-star': UserStar,
+    'book-open': BookOpen,
   };
 
   get iconComponent() {

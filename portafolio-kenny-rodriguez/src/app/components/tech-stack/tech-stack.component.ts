@@ -15,7 +15,7 @@ export class TechStackComponent {
 
   // Solo las de frontend
   getFrontendTech(): Technology[] {
-    const frontendNames = ['HTML', 'CSS', 'Javascript', 'Typescript', 'React', 'Angular', 'Next.js', 'Tailwind CSS', 'Material UI'];
+    const frontendNames = ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Angular', 'HTML', 'CSS', 'Tailwind CSS', 'Material UI', 'Bootstrap'];
     return this.technologies.filter(tech => 
       frontendNames.includes(tech.name)
     );
@@ -23,7 +23,7 @@ export class TechStackComponent {
 
   // Solo las de backend
   getBackendTech(): Technology[] {
-    const backendNames = ['.NET', 'C#', 'Django', 'Python', 'Microsoft SQL Server', 'PostgreSQL'];
+    const backendNames = ['C#', '.NET', 'Entity Framework Core', 'Microsoft SQL Server', 'Python', 'Django', 'PostgreSQL'];
     return this.technologies.filter(tech => 
       backendNames.includes(tech.name)
     );
@@ -31,7 +31,7 @@ export class TechStackComponent {
 
   // Solo las herramientas
   getToolsTech(): Technology[] {
-    const toolsNames = ['Git', 'GitHub', 'Docker', 'Postman', 'Microsoft Azure'];
+    const toolsNames = ['Docker', 'Microsoft Azure', 'Git', 'GitHub', 'Swagger', 'Postman', 'Visual Studio', 'VS Code'];
     return this.technologies.filter(tech => 
       toolsNames.includes(tech.name)
     );
